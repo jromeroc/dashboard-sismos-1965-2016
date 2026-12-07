@@ -323,11 +323,8 @@ with col_b:
     else:
         st.info("No hay datos para mostrar la evolución anual.")
 
-# --- 6.4 Mapa de dispersión geográfica -----------------------------------
-st.subheader("¿Dónde ocurren?")
-st.caption("Cada punto es un sismo. El color indica la profundidad (claro = superficial, "
-           "oscuro = profundo) y el tamaño indica la fuerza: entre más grande, más fuerte.")
-
+# --- 6.4 Función del mapa de dispersión geográfica -------------------------
+# El mapa se muestra una sola vez, en la sección de Hallazgos, con título narrativo.
 
 def grafico_mapa(datos: pd.DataFrame, titulo: str):
     """Mapa de dispersión: color = profundidad, tamaño = magnitud.
@@ -359,8 +356,6 @@ def grafico_mapa(datos: pd.DataFrame, titulo: str):
     fig.tight_layout()
     mostrar_figura(fig)
 
-
-grafico_mapa(dff, "Ubicación de los sismos en el mundo")
 
 
 # ---------------------------------------------------------------------------
@@ -403,7 +398,7 @@ else:
         mayor = "automáticos" if diferencia > 0 else "revisados"
         if abs(diferencia) < 0.25:
             lectura = ("Aun así, la diferencia es pequeña en la práctica (menos de un cuarto de "
-                       "grado), así que ambos tipos de registro describen sismos de fuerza parecida.")
+                       "punto de magnitud), así que ambos tipos de registro describen sismos de fuerza parecida.")
         else:
             lectura = ("Es una diferencia considerable, así que conviene no mezclar ambos tipos "
                        "de registro sin revisarlos.")
@@ -411,6 +406,12 @@ else:
             f"✅ **Sí hay una diferencia real.** Los sismos {mayor} tienen, en promedio, una "
             f"magnitud mayor (diferencia de {fmt(abs(diferencia))}). Es muy poco probable "
             f"que esto se deba al azar. {lectura}"
+        )
+        st.caption(
+            "📅 **Ojo con la época:** casi todos los registros automáticos son de 1965–1975, "
+            "cuando los equipos y las formas de medir eran distintos. Por eso la diferencia "
+            "se explica más por el periodo en que se midió cada sismo que por el hecho de "
+            "que un experto lo haya revisado."
         )
     else:
         st.info(
@@ -429,22 +430,59 @@ else:
 # Deben responder EN ORDEN las 4 preguntas y sumar mínimo 150 palabras.
 
 TEXTO_QUE_ANALICE = """
-*(Pendiente: describe el dataset en lenguaje común — qué son estos datos, de dónde vienen,
-qué periodo cubren y por qué te interesó.)*
+En este tablero exploré 23.412 registros de sismos fuertes (de magnitud 5,5 o superior) ocurridos
+en todo el mundo entre 1965 y 2016, recopilados por el Servicio Geológico de Estados Unidos (USGS).
+Más allá de ver dónde ocurren, qué tan profundos son o cómo han cambiado con el tiempo, este
+análisis me resultó especialmente interesante porque me permite entender mejor el contexto sísmico
+en el que está ubicada Colombia dentro del panorama global.
 """
 
 TEXTO_QUE_ENCONTRE = """
-*(Pendiente: hallazgos principales sin términos técnicos. Sugeridos desde tu Tarea 3:
-la mayoría de sismos fuertes son superficiales; se concentran en el Cinturón de Fuego;
-los registros aumentan con los años por mejor detección; automáticos vs revisados.)*
+- **No es que hoy tiemble más, es que ahora medimos mejor:** al mirar la tendencia general, el
+  promedio pasó de unos 340 a cerca de 470 sismos registrados al año. Aunque a primera vista parece
+  que el planeta está más activo, esto no significa que haya más terremotos, sino que hoy contamos
+  con redes de sensores mucho más amplias y precisas, capaces de detectar eventos que antes pasaban
+  desapercibidos. El pico aislado de más de 700 registros en 2011 es una excepción puntual,
+  explicada por la enorme cantidad de réplicas tras el terremoto de Japón.
+- **La mayoría de los sismos fuertes son superficiales:** gran parte de los terremotos ocurre cerca
+  de la superficie, y es justo en este grupo donde aparecen los más extremos (cercanos a magnitud
+  9,0). Esto es clave porque, al liberarse la energía más cerca de nosotros, son los que más fuerte
+  se sienten y los que mayor daño suelen causar en las ciudades.
+- **Siempre tiembla en los mismos lugares:** los sismos no se reparten al azar por el mapa; se
+  concentran de forma constante en los bordes de las placas tectónicas (los grandes bloques en los
+  que se divide la corteza terrestre) y, sobre todo, en el Cinturón de Fuego (la franja de volcanes
+  y zonas sísmicas que rodea el océano Pacífico).
+- **Registros automáticos vs. revisados por expertos:** en promedio, los sistemas automáticos
+  marcan una magnitud ligeramente más alta que los revisados por personas (6,01 frente a 5,87).
+  Aunque esa diferencia de 0,14 puntos de magnitud es real, en la práctica es mínima y responde más
+  a la época en que se tomaron los registros y a la evolución de los sistemas que a un mal
+  funcionamiento de las máquinas.
 """
 
 TEXTO_QUE_SIGNIFICA = """
-*(Pendiente: implicación práctica de cada hallazgo.)*
+- **El riesgo está bien ubicado:** saber que los terremotos más dañinos son superficiales y se
+  repiten en las mismas franjas del planeta confirma que, aunque no podamos predecir la fecha exacta
+  de un sismo, sí sabemos con bastante claridad dónde debemos concentrar nuestros esfuerzos de
+  preparación.
+- **Cuidado con las falsas alarmas:** entender que el aumento en las gráficas responde a mejor
+  tecnología —y no a un planeta fuera de control— evita sacar conclusiones alarmistas al leer
+  reportes históricos.
+- **No todas las décadas se pueden comparar igual:** como los equipos, la cobertura de los sensores
+  y los métodos de registro cambiaron mucho entre 1965 y 2016, las cifras de distintas épocas no son
+  directamente comparables entre sí sin tener en cuenta ese contexto técnico.
 """
 
 TEXTO_RECOMENDACIONES = """
-*(Pendiente: sugerencias concretas basadas en los datos.)*
+- **Priorizar la prevención donde realmente importa:** enfocar la inversión en construcciones
+  sismorresistentes, planes de evacuación y educación ciudadana en las regiones sobre el Cinturón de
+  Fuego y zonas con historial de sismos superficiales.
+- **Usar los datos históricos con criterio:** cuando se utilice este tipo de información para
+  planear o evaluar riesgos, considerar siempre el periodo y la forma en que se midieron los
+  eventos, y trabajar preferiblemente con los registros revisados por expertos para asegurar mayor
+  consistencia.
+- **Comunicar las tendencias con contexto:** cada vez que se compartan cifras históricas con el
+  público o con tomadores de decisiones, explicar siempre el papel que ha jugado la mejora en los
+  sensores para que la conversación se centre en la prevención y no en el miedo.
 """
 
 
@@ -469,6 +507,8 @@ def grafico_sismos_por_anio(datos: pd.DataFrame):
 
 
 st.header("4. Hallazgos: lo que dicen los datos")
+st.caption("Los textos de esta sección describen el conjunto completo de datos (1965–2016). "
+           "Los dos gráficos sí cambian con los filtros del panel izquierdo.")
 
 st.markdown("#### 🔍 ¿Qué analicé?")
 st.markdown(TEXTO_QUE_ANALICE)
@@ -477,6 +517,8 @@ st.markdown("#### 📌 ¿Qué encontré?")
 st.markdown(TEXTO_QUE_ENCONTRE)
 
 # Visualizaciones de apoyo a la narrativa (títulos y ejes en lenguaje no técnico)
+st.caption("Cada punto es un sismo. El color indica la profundidad (claro = superficial, "
+           "oscuro = profundo) y el tamaño indica la fuerza: entre más grande, más fuerte.")
 grafico_mapa(dff, "Los sismos fuertes se repiten siempre en las mismas zonas del planeta")
 grafico_sismos_por_anio(dff)
 

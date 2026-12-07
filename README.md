@@ -1,6 +1,6 @@
 # 🌎 Sismos significativos en el mundo (1965–2016) — Dashboard interactivo
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](PENDIENTE_URL_STREAMLIT)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://dashboard-sismos-1965-2016.streamlit.app/)
 
 ## Descripción del proyecto
 
@@ -12,7 +12,7 @@ Se eligió este dataset porque Colombia está ubicada en una zona de alta activi
 
 ## Dashboard en línea
 
-👉 **[PENDIENTE_URL_STREAMLIT](PENDIENTE_URL_STREAMLIT)**
+👉 **[https://dashboard-sismos-1965-2016.streamlit.app/](https://dashboard-sismos-1965-2016.streamlit.app/)**
 
 ![Captura del dashboard](images/dashboard.png)
 
@@ -39,8 +39,8 @@ Se eligió este dataset porque Colombia está ubicada en una zona de alta activi
 1. Instalar Python 3.10 o superior desde [python.org](https://www.python.org/downloads/).
 2. Clonar o descargar este repositorio:
    ```bash
-   git clone PENDIENTE_URL_GITHUB
-   cd PENDIENTE_NOMBRE_REPOSITORIO
+   git clone https://github.com/jromeroc/dashboard-sismos-1965-2016.git
+   cd dashboard-sismos-1965-2016
    ```
 3. Crear y activar un ambiente virtual:
    ```bash
