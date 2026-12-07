@@ -1,0 +1,15 @@
+# Ambiente virtual (Streamlit Cloud crea el suyo con requirements.txt)
+.venv/
+venv/
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+
+# Configuración local de Streamlit
+.streamlit/secrets.toml
+
+# Archivos del sistema
+desktop.ini
+Thumbs.db
+.DS_Store
