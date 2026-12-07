@@ -6,7 +6,7 @@
 
 Este proyecto presenta, mediante un dashboard interactivo construido con Streamlit, los resultados del análisis exploratorio de datos (EDA) realizado sobre los sismos de magnitud 5,5 o mayor registrados en el mundo entre 1965 y 2016. El objetivo es que personas no especializadas en datos (directivos y equipos de gestión del riesgo) puedan explorar cómo se distribuyen los sismos fuertes según su magnitud, su profundidad, su ubicación y el año en que ocurrieron.
 
-Se utilizó el dataset *Significant Earthquakes, 1965–2016*, publicado por el Servicio Geológico de Estados Unidos (USGS) en Kaggle. Contiene 23.412 registros y 21 variables: fecha, coordenadas, profundidad, magnitud, variables de calidad de la medición y el estado de revisión de cada evento (automático o revisado por un sismólogo).
+Se utilizó el dataset *Significant Earthquakes, 1965–2016*, publicado por el Servicio Geológico de Estados Unidos (USGS) en Kaggle. Contiene 23.412 registros y 21 variables: fecha, coordenadas, profundidad, magnitud, variables de calidad de la medición y el estado de revisión de cada evento (automático o revisado por un sismólogo). El tablero usa los 23.232 registros que corresponden a sismos naturales; se excluyen 180 explosiones nucleares y otros eventos.
 
 Se eligió este dataset porque Colombia está ubicada en una zona de alta actividad sísmica, en el borde del Cinturón de Fuego del Pacífico. Entender dónde y cómo ocurren los sismos fuertes es básico para la gestión del riesgo, el diseño sismorresistente y la educación en prevención. El dashboard es la extensión comunicativa del EDA desarrollado en la Tarea 3 del curso: mismos datos y mismas conclusiones, presentados de forma interactiva y accesible.
 
@@ -30,7 +30,7 @@ Se eligió este dataset porque Colombia está ubicada en una zona de alta activi
 |---|---|
 | `app.py` | Código principal del dashboard |
 | `database.csv` | Dataset USGS 1965–2016 (2,4 MB) |
-| `requirements.txt` | Librerías necesarias |
+| `requirements.txt` | Librerías necesarias (versiones fijas) |
 | `README.md` | Este documento |
 | `images/dashboard.png` | Captura del dashboard |
 
