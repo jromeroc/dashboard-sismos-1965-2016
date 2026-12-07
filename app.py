@@ -438,8 +438,8 @@ en el que está ubicada Colombia dentro del panorama global.
 """
 
 TEXTO_QUE_ENCONTRE = """
-- **No es que hoy tiemble más, es que ahora medimos mejor:** al mirar la tendencia general, el
-  promedio pasó de unos 340 a cerca de 470 sismos registrados al año. Aunque a primera vista parece
+- **No es que hoy tiemble más, es que ahora medimos mejor:** al mirar los datos año por año, se
+  pasó de unos 340 sismos registrados en 1965 a cerca de 470 en 2016. Aunque a primera vista parece
   que el planeta está más activo, esto no significa que haya más terremotos, sino que hoy contamos
   con redes de sensores mucho más amplias y precisas, capaces de detectar eventos que antes pasaban
   desapercibidos. El pico aislado de más de 700 registros en 2011 es una excepción puntual,
@@ -498,7 +498,7 @@ def grafico_sismos_por_anio(datos: pd.DataFrame):
         ax.plot(por_anio.index, np.polyval(z, por_anio.index), "--", color="grey",
                 label="Tendencia general")
         ax.legend(frameon=False)
-    ax.set_title("Cada año se registran más sismos fuertes")
+    ax.set_title("Cada año se registran más sismos, en buena parte gracias a mejores equipos de detección")
     ax.set_xlabel("Año")
     ax.set_ylabel("Sismos registrados en el año")
     ax.xaxis.set_major_locator(plt.MaxNLocator(integer=True))
