@@ -192,10 +192,12 @@ en el que está ubicada Colombia dentro del panorama global.
 TEXTO_QUE_ENCONTRE = """
 - **No es que hoy tiemble más, es que ahora medimos mejor:** al mirar los datos año por año, se
   pasó de unos 340 sismos registrados en 1965 a cerca de 470 en 2016. Aunque a primera vista parece
-  que el planeta está más activo, esto no significa que haya más terremotos, sino que hoy contamos
-  con redes de sensores mucho más amplias y precisas, capaces de detectar eventos que antes pasaban
-  desapercibidos. El pico aislado de más de 700 registros en 2011 es una excepción puntual,
-  explicada por la enorme cantidad de réplicas tras el terremoto de Japón.
+  que el planeta está más activo, lo más probable es que este aumento se deba en buena parte a que
+  hoy contamos con redes de sensores mucho más amplias y precisas, capaces de detectar eventos que
+  antes pasaban desapercibidos. Una pista que respalda esta hipótesis es que la magnitud promedio
+  bajó con los años, lo que sugiere que ahora captamos sismos más pequeños que antes no quedaban en
+  el registro. Por su parte, el pico aislado de más de 700 registros en 2011 es una excepción
+  puntual, explicada por la enorme cantidad de réplicas tras el terremoto de Japón.
 - **La mayoría de los sismos fuertes son superficiales:** gran parte de los terremotos ocurre cerca
   de la superficie, y es justo en este grupo donde aparecen los más extremos (cercanos a magnitud
   9,0). Esto es clave porque, al liberarse la energía más cerca de nosotros, son los que más fuerte
